@@ -1,5 +1,8 @@
+# Copyright (c) 2026 Scott Duke Kominers. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 name = "BLBC"
-defaultTargets = ["BLBC"]
+defaultTargets = ["BLBC", "Challenge", "Solution"]
 
 [leanOptions]
 pp.unicode.fun = true
@@ -13,3 +16,11 @@ rev = "v4.36.0"
 
 [[lean_lib]]
 name = "BLBC"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

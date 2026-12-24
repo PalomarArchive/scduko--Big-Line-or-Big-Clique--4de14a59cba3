@@ -1,0 +1,130 @@
+# Copyright (c) 2026 Scott Duke Kominers. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+version: "v0.4"
+project:
+  name: "A Proof of the Big Line or Big Clique Conjecture"
+  description: >-
+    Two distinct points of a finite set in the real plane see each other if the open
+    segment joining them contains no point of the set. For any natural numbers
+    k and ℓ, every sufficiently large such set contains k collinear points or
+    ℓ pairwise visible points. The proof uses islands, obtained by intersecting
+    the set with a convex region. For k ≥ 4 and M ≥ 1, every sufficiently large
+    set with no k collinear points contains an island of exactly M points that
+    a point of the set outside the island can see in its entirety. More generally,
+    a clique of any prescribed positive size can see the whole island from
+    outside it, with a threshold depending on the clique size as well.
+  authors: ["Scott Duke Kominers"]
+  responsible_maintainers: ["Scott Duke Kominers"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO", "math.MG"]
+  msc2020: ["52C10", "05D10"]
+sources:
+  - title: "A Proof of the Big Line or Big Clique Conjecture"
+    authors: ["Scott Duke Kominers"]
+    type: paper
+    id: "https://hexagonmath.org/2612.01532v1"
+    relationship: formalizes
+    note: "Theorem 1, Theorem 2 and Corollary 3. The proof proceeds via the island theorem."
+  - title: "The big-line–big-clique conjecture for finite planar point sets"
+    authors: ["Yincheng Li", "Taole Sun"]
+    type: paper
+    id: "https://github.com/Dingmao-wx/big-line-big-clique/blob/54d389ea7b21de71b7a23bcc9cd949f116035497/paper/main.pdf"
+    relationship: background
+    note: "A proof of the conjecture appears in Theorem 1."
+  - title: "The Big-Line-Big-Clique Conjecture is True"
+    authors: ["Neel Sarkar"]
+    type: paper
+    id: "https://arxiv.org/abs/2612.20478"
+    relationship: background
+    note: "A proof of the conjecture appears in Corollary 1.2."
+  - title: "Collinear triples, cubic curves and visibility Ramsey"
+    authors: ["Nempnett Thrubwell"]
+    type: paper
+    id: "https://hexagonmath.org/2612.01655v1"
+    relationship: background
+    note: "The paper gives a proof of the conjecture. See page 1."
+  - title: "On the Chromatic Number of the Visibility Graph of a Set of Points in the Plane"
+    authors: ["J. Kára", "A. Pór", "D. R. Wood"]
+    type: paper
+    id: "https://doi.org/10.1007/s00454-005-1177-z"
+    relationship: background
+    note: "The original visibility conjecture."
+  - title: "On visibility and blockers"
+    authors: ["A. Pór", "D. R. Wood"]
+    type: paper
+    id: "https://arxiv.org/abs/0912.1150"
+    relationship: background
+    note: "Conjecture 1."
+  - title: "100 open problems"
+    authors: ["Ben Green"]
+    id: "https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#problem.70"
+    relationship: background
+    note: "Problem 70. Mutual visibility means pairwise visibility in the full point set."
+related_formalizations:
+  - id: "https://github.com/Dingmao-wx/big-line-big-clique/blob/b3ac46d16b663ef2341963b47980e4fb93eb339c/Exact.lean#L4"
+    relationship: other
+    note: >-
+      Li and Sun's plane_visibility states the result for positive parameters,
+      with visibility expressed using closed segments and the endpoint condition.
+  - id: "https://github.com/n33levo/big-line-big-clique-lean/blob/d8521c537959cb4426e5559ac767d677ef0be043/Lean/BLBC.lean#L10"
+    relationship: other
+    note: >-
+      Sarkar's BLBC.green_70 also states the result for all natural parameters.
+      Both related developments concern other proofs of the visibility conjecture.
+status:
+  scope: >-
+    The three statements concern finite subsets of the real plane. The proof gives
+    existence of size thresholds without effective estimates. Every visibility
+    condition tests blockers in the entire ambient point set.
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  # Counts refer to the proof library and Solution. Challenge has three statement placeholders.
+  sorry_count: 0
+  sorry_in_definitions: 0
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5"]
+      tool_setup: "Developed the Lean proofs of the results in the paper."
+    - method: agent
+      models: ["Claude Fable 5.2"]
+      tool_setup: "Reviewed and prepared the Lean development for release."
+    - method: agent
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Reviewed the statements, ported the files to Lean's module system,
+        adapted the verification scripts and prepared the Palomar package.
+  notes: >-
+    Scott Duke Kominers is the human author and maintainer of the formalization.
+    The paper describes separately how AI contributed to the mathematics and writing.
+fidelity:
+  divergences: >-
+    Theorem 1 includes zero values of k and ℓ in addition to the positive
+    parameters in the paper. In Corollary 3, r + 1 ranges over all positive
+    clique sizes. The island is exactly the intersection with a convex set,
+    and the outside clique is disjoint from it. Section 7 of BLUEPRINT.md
+    explains the differences in intermediate arguments and lists examples and
+    remarks outside the scope of the formalization.
+review:
+  status: agent-reviewed
+  notes: >-
+    The review compared the three statements with the paper and their Mathlib
+    formulations in BLBC.Audit. The repository includes axiom checks, tests of
+    the statements and their proof dependencies, and kernel replay. The three
+    sorry placeholders in Challenge are isolated from Solution and the proof library.
+alignment:
+  namespace: "BLBC.Palomar"
+  statements:
+    - source: "Theorem 1"
+      lean: "BLBC.Palomar.big_line_big_clique"
+      module: "Solution"
+      note: "BLBC.Audit.big_line_big_clique_mathlib gives Green 70 after unfolding the visibility and collinearity predicates."
+    - source: "Theorem 2"
+      lean: "BLBC.Palomar.island_theorem"
+      module: "Solution"
+      note: "BLBC.Audit.island_theorem_mathlib assumes k ≥ 4 and M ≥ 1."
+    - source: "Corollary 3"
+      lean: "BLBC.Palomar.common_neighborhood"
+      module: "Solution"
+      note: "BLBC.Audit.common_neighborhood_mathlib uses k ≥ 4, M ≥ 1 and clique size r + 1."

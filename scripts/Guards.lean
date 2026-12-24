@@ -1,4 +1,50 @@
-import BLBC
+/-
+Copyright (c) 2026 Scott Duke Kominers. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Scott Duke Kominers
+-/
+module
+
+public import BLBC
+meta import Lean
+
+-- The dependency checks follow proof bodies through the entire BLBC library.
+-- Keep this list in sync with the imports in BLBC.lean.
+import all BLBC.Basic
+import all BLBC.Counting
+import all BLBC.Projective
+import all BLBC.Reduction
+import all BLBC.Measures
+import all BLBC.Empirical
+import all BLBC.CountingMeasure
+import all BLBC.DyadicDistances.Coords
+import all BLBC.DyadicDistances.Separated
+import all BLBC.DyadicDistances.Forward
+import all BLBC.DyadicDistances
+import all BLBC.MassOnLine.Finite
+import all BLBC.MassOnLine.Limit
+import all BLBC.MassOnLine
+import all BLBC.PlanarAtom
+import all BLBC.MarginalDichotomy
+import all BLBC.ThreeStrips.Concentration
+import all BLBC.ThreeStrips.Config
+import all BLBC.ThreeStrips.Narrowing
+import all BLBC.ThreeStrips.Atoms
+import all BLBC.ThreeStrips
+import all BLBC.AtomlessBlock.Ranks
+import all BLBC.AtomlessBlock.Measure
+import all BLBC.AtomlessBlock.Sequence
+import all BLBC.AtomlessBlock
+import all BLBC.AtMostOneAtom
+import all BLBC.StripGap
+import all BLBC.InteriorSupport
+import all BLBC.CountingLimit
+import all BLBC.EllipseMeasure
+import all BLBC.NoEllipseMeasure
+import all BLBC.Main
+import all BLBC.Audit
+
+public section
 
 /-!
 # Specification guards
@@ -174,7 +220,7 @@ end BLBC.Guards
 -- Only the three standard axioms.
 open Lean in
 run_cmd do
-  let env ← getEnv
+  let env := (← getEnv).setExporting false
   let mut passed := 0
   let names := env.checked.get.constants.foldStage2 (fun a n _ => a.push n) #[]
   for name in names do
@@ -201,7 +247,7 @@ run_cmd do
 -- The sequential form of Proposition 8 uses `three_strips` and neither Theorem 1 nor Theorem 2.
 open Lean in
 run_cmd do
-  let env ← getEnv
+  let env := (← getEnv).setExporting false
   let mut todo := [``BLBC.Guards.three_strips_sequential]
   let mut seen : NameSet := {}
   while !todo.isEmpty do
@@ -221,7 +267,7 @@ run_cmd do
 -- Proposition 8 feeds Lemma 9, and all four key results feed each main statement.
 open Lean in
 run_cmd do
-  let env ← getEnv
+  let env := (← getEnv).setExporting false
   let reach (root : Name) : NameSet := Id.run do
     let mut todo := [root]
     let mut seen : NameSet := {}
@@ -248,7 +294,7 @@ run_cmd do
 -- them, instances included, is declared in Lean or Mathlib.
 open Lean in
 run_cmd do
-  let env ← getEnv
+  let env := (← getEnv).setExporting false
   let toolchain ← IO.FS.realPath (← getLibDir (← findSysroot))
   let mathlibInit ← IO.FS.realPath (← findOLean `Mathlib.Init)
   let some mathlib := mathlibInit.parent | throwError "cannot locate the Mathlib module directory"

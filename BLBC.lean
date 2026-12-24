@@ -1,36 +1,43 @@
-import BLBC.Basic
-import BLBC.Counting
-import BLBC.Projective
-import BLBC.Reduction
-import BLBC.Measures
-import BLBC.Empirical
-import BLBC.CountingMeasure
-import BLBC.DyadicDistances.Coords
-import BLBC.DyadicDistances.Separated
-import BLBC.DyadicDistances.Forward
-import BLBC.DyadicDistances
-import BLBC.MassOnLine.Finite
-import BLBC.MassOnLine.Limit
-import BLBC.MassOnLine
-import BLBC.PlanarAtom
-import BLBC.MarginalDichotomy
-import BLBC.ThreeStrips.Concentration
-import BLBC.ThreeStrips.Config
-import BLBC.ThreeStrips.Narrowing
-import BLBC.ThreeStrips.Atoms
-import BLBC.ThreeStrips
-import BLBC.AtomlessBlock.Ranks
-import BLBC.AtomlessBlock.Measure
-import BLBC.AtomlessBlock.Sequence
-import BLBC.AtomlessBlock
-import BLBC.AtMostOneAtom
-import BLBC.StripGap
-import BLBC.InteriorSupport
-import BLBC.CountingLimit
-import BLBC.EllipseMeasure
-import BLBC.NoEllipseMeasure
-import BLBC.Main
-import BLBC.Audit
+/-
+Copyright (c) 2026 Scott Duke Kominers. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Scott Duke Kominers
+-/
+module
+
+public import BLBC.Basic
+public import BLBC.Counting
+public import BLBC.Projective
+public import BLBC.Reduction
+public import BLBC.Measures
+public import BLBC.Empirical
+public import BLBC.CountingMeasure
+public import BLBC.DyadicDistances.Coords
+public import BLBC.DyadicDistances.Separated
+public import BLBC.DyadicDistances.Forward
+public import BLBC.DyadicDistances
+public import BLBC.MassOnLine.Finite
+public import BLBC.MassOnLine.Limit
+public import BLBC.MassOnLine
+public import BLBC.PlanarAtom
+public import BLBC.MarginalDichotomy
+public import BLBC.ThreeStrips.Concentration
+public import BLBC.ThreeStrips.Config
+public import BLBC.ThreeStrips.Narrowing
+public import BLBC.ThreeStrips.Atoms
+public import BLBC.ThreeStrips
+public import BLBC.AtomlessBlock.Ranks
+public import BLBC.AtomlessBlock.Measure
+public import BLBC.AtomlessBlock.Sequence
+public import BLBC.AtomlessBlock
+public import BLBC.AtMostOneAtom
+public import BLBC.StripGap
+public import BLBC.InteriorSupport
+public import BLBC.CountingLimit
+public import BLBC.EllipseMeasure
+public import BLBC.NoEllipseMeasure
+public import BLBC.Main
+public import BLBC.Audit
 
 /-!
 # Big Line or Big Clique

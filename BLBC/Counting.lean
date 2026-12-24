@@ -1,4 +1,13 @@
-import BLBC.Basic
+/-
+Copyright (c) 2026 Scott Duke Kominers. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Scott Duke Kominers
+-/
+module
+
+public import BLBC.Basic
+
+@[expose] public section
 
 /-!
 # Affine coordinates, the island bound, and collinear triples

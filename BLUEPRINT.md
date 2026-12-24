@@ -1,3 +1,8 @@
+<!--
+Copyright (c) 2026 Scott Duke Kominers. All rights reserved.
+SPDX-License-Identifier: Apache-2.0
+-->
+
 # Formalization blueprint: *A Proof of the Big Line or Big Clique Conjecture*
 
 Lean 4 formalization of S. D. Kominers, *A Proof of the Big Line or Big Clique Conjecture*
@@ -9,14 +14,16 @@ version 1.
 * Toolchain: Lean `v4.36.0`, Mathlib `v4.36.0` (see `lean-toolchain`, `lakefile.toml`).
 * Build: `lake exe cache get && lake build`. `bash scripts/setup.sh --build` does the same and
   first installs `elan` and the toolchain if they are missing.
-* Verify: `bash scripts/verify.sh` (build, source scan, axiom audit of every declaration,
-  specification guards, two kernel replays; see §8).
+* Run `bash scripts/verify.sh` for the seven checks in §8, including the axiom audit and
+  kernel replay of the BLBC library. Run `bash scripts/verify-palomar.sh` separately to
+  compare Challenge and Solution.
 
-**The formalization is complete.** Theorem 1, Theorem 2, Corollary 3 and the fifteen numbered
-results of the paper are proved, and every declaration of the project uses only axioms from the
-list `propext`, `Classical.choice`, `Quot.sound`. No proof uses `sorry` or `native_decide`. The
-project introduces no axioms, `implemented_by` attributes, or unsafe declarations in the
-library.
+**The formalization is complete.** The library proves all fifteen numbered results of the
+paper, including Theorems 1 and 2 and Corollary 3. It uses only the axioms
+`propext`, `Classical.choice` and `Quot.sound`. The library and `Solution.lean` contain
+no `sorry` or `native_decide`. The library introduces no axioms, `implemented_by` attributes,
+or unsafe declarations. The three intentional proof placeholders in `Challenge.lean` are
+outside the dependency graph of the proofs.
 
 **Scope.** The theorems are about finite planar sets, and the thresholds are existential: the
 proof passes through compactness arguments and gives no numerical bound. Nothing is claimed
@@ -279,20 +286,22 @@ eccentric ellipses are needed.
 
 ## 8. Verification
 
-`bash scripts/verify.sh` runs the following stages. Each reports PASS or FAIL, and the script
-exits with status 0 only if all pass.
+`bash scripts/verify.sh` first builds all three targets. If that build succeeds, it runs the
+six remaining stages and reports each result. All seven must pass for a zero exit status.
+The BLBC library consists of its root and the modules under `BLBC/`. Challenge and
+Solution are separate targets.
 
 1. **Build.** `lake build`.
 2. **Source scan.** Occurrences of `sorry`, `admit`, `native_decide`, `implemented_by`,
-   `unsafe`, `opaque` and `extern` in the library are listed for a human to read, comments
-   included. An `axiom` declaration or a kernel-related option is an error.
+   `unsafe`, `opaque` and `extern` in the library and Solution are listed, comments
+   included. A read error or a match for an axiom declaration or kernel option fails the scan.
 3. **Axioms of the main statements.** `#print axioms` of Theorem 1, Theorem 2, Corollary 3 and
-   their restatements in `BLBC/Audit.lean`.
-4. **Axiom audit and module coverage** (`scripts/AxiomAudit.lean`). For every module in the
-   import closure of `BLBC`, every recorded declaration (generated ones included) is traced
-   through everything it depends on, Mathlib included; only `propext`, `Classical.choice` and
-   `Quot.sound` may be reached. The modules found must be exactly the source files under `BLBC/`
-   together with the root, so a file that the root does not import is an error.
+   their restatements in `BLBC/Audit.lean` and `Solution.lean`.
+4. **Axiom audit and module coverage** (`scripts/AxiomAudit.lean`). The audit starts at
+   every recorded declaration of `BLBC` and its imported `BLBC.*` modules, including generated
+   declarations. It traces their dependencies through Mathlib and accepts only the axioms
+   `propext`, `Classical.choice` and `Quot.sound`. The module list must match `BLBC.lean` and every
+   Lean source under `BLBC/`. A file that the root does not import is an error.
 5. **Specification guards** (`scripts/Guards.lean`), most of them from an independent review
    of the proof. They are theorems derived from the library's statements, so a statement that is
    weakened by mistake stops them compiling:
@@ -311,15 +320,18 @@ exits with status 0 only if all pass.
    * the statements of `BLBC/Audit.lean` mention no declaration of this project: every
      directly referenced constant, instances included, must originate in the toolchain or
      Mathlib.
-6. **Kernel replay.** Every module in the source tree, the root included, is replayed through
+6. **Kernel replay.** Every BLBC library module, including the root, is replayed through
    Lean's kernel from its `.olean` file, one module per process (`scripts/Replay.lean`, the
-   procedure of the toolchain's `leanchecker`). The number of entries supplied to replay must
+   toolchain's `leanchecker` adapted to load dependencies with normal module visibility).
+   The target includes private declarations. The number of entries supplied to replay must
    match the axiom audit. Lean skips unsafe or partial compiler declarations during logical
    replay. `leanchecker BLBC` selects the same modules but crashes on this toolchain when one
    process replays more than one module.
 7. **Independent kernel.** The dependency closure of the three statements of `BLBC/Audit.lean`
    is exported and checked by `nanoda`, which accepts only the three standard axioms.
 
-The statements a reader should compare with the paper are those of `BLBC/Audit.lean`, which use
-only Mathlib notions; its examples check that blocking and non-collinearity really occur.
+For comparison with the paper, see `Challenge.lean`. The corresponding proofs are in
+`Solution.lean`. The examples in `BLBC/Audit.lean` check that blocking and non-collinearity
+really occur. The separate `scripts/verify-palomar.sh` uses Comparator to check agreement
+of all three pairs of statements and to replay the exported proofs.
 

@@ -1,5 +1,14 @@
-import BLBC.Counting
-import BLBC.Empirical
+/-
+Copyright (c) 2026 Scott Duke Kominers. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Scott Duke Kominers
+-/
+module
+
+public import BLBC.Counting
+public import BLBC.Empirical
+
+@[expose] public section
 
 /-!
 # Lemma 9 (atomless block): ranks and finite counting

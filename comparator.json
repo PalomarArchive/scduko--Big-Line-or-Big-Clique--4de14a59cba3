@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "BLBC.Palomar.big_line_big_clique",
+    "BLBC.Palomar.island_theorem",
+    "BLBC.Palomar.common_neighborhood"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

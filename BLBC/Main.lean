@@ -1,6 +1,15 @@
-import BLBC.EllipseMeasure
-import BLBC.NoEllipseMeasure
-import BLBC.Reduction
+/-
+Copyright (c) 2026 Scott Duke Kominers. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Scott Duke Kominers
+-/
+module
+
+public import BLBC.EllipseMeasure
+public import BLBC.NoEllipseMeasure
+public import BLBC.Reduction
+
+@[expose] public section
 
 /-!
 # Theorem 2, Theorem 1 and Corollary 3

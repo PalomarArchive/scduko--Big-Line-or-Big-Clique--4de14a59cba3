@@ -1,5 +1,14 @@
-import BLBC.Counting
-import BLBC.ThreeStrips.Concentration
+/-
+Copyright (c) 2026 Scott Duke Kominers. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Scott Duke Kominers
+-/
+module
+
+public import BLBC.Counting
+public import BLBC.ThreeStrips.Concentration
+
+@[expose] public section
 
 /-!
 # Proposition 8 (three strips): configurations and the finite geometry

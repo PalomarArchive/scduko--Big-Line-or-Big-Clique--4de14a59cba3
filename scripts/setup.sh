@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# Copyright (c) 2026 Scott Duke Kominers. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 # Set up the Lean toolchain and Mathlib build cache for this repository.
 #
 #   bash scripts/setup.sh          # toolchain + Mathlib cache

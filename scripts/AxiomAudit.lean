@@ -1,9 +1,16 @@
-import BLBC
+/-
+Copyright (c) 2026 Scott Duke Kominers. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Scott Duke Kominers
+-/
+module
+
+import Lean
 
 /-!
 # Axiom audit of every project declaration
 
-Usage: `lake env lean scripts/AxiomAudit.lean` (see `scripts/verify.sh`).
+Usage: `lake env lean --run scripts/AxiomAudit.lean` (see `scripts/verify.sh`).
 
 For every module `BLBC` or `BLBC.*` in the import closure of the root, take every declaration
 recorded in the module (generated ones included) and walk the terms of everything it depends on,
@@ -48,8 +55,10 @@ def reachableAxioms (env : Environment) (roots : Array Name) :
 end BLBC.AxiomAudit
 
 open BLBC.AxiomAudit in
-#eval show CoreM Unit from do
-  let env := (← getEnv).setExporting false
+public def main : IO Unit := do
+  initSearchPath (← findSysroot)
+  -- Include the proof bodies and private declarations of all imports in the traversal.
+  let env ← importModules #[{ module := `BLBC }] {} (level := .private)
   let mut roots : Array Name := #[]
   let mut modules := 0
   for i in [:env.header.moduleNames.size] do
@@ -61,10 +70,10 @@ open BLBC.AxiomAudit in
       modules := modules + 1
   let (axioms, missing, visited) := reachableAxioms env roots
   unless missing.isEmpty do
-    throwError "FAIL: declarations not found in the kernel environment: {missing}"
+    throw <| IO.userError s!"FAIL: declarations not found in the kernel environment: {missing}"
   let bad := axioms.toList.filter (!allowed.contains ·)
   unless bad.isEmpty do
-    throwError "FAIL: unexpected axioms {bad}"
+    throw <| IO.userError s!"FAIL: unexpected axioms {bad}"
   for a in allowed do
     unless axioms.contains a do IO.println s!"note: {a} is not used"
   IO.println s!"PASS {modules} modules, {roots.size} project declarations, {visited} declarations \

@@ -1,4 +1,13 @@
-import BLBC.DyadicDistances.Forward
+/-
+Copyright (c) 2026 Scott Duke Kominers. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Scott Duke Kominers
+-/
+module
+
+public import BLBC.DyadicDistances.Forward
+
+@[expose] public section
 
 /-!
 # Lemma 4 (dyadic distances)

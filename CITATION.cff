@@ -1,0 +1,25 @@
+# Copyright (c) 2026 Scott Duke Kominers. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+cff-version: 1.2.0
+message: >-
+  Please cite the paper below. If you use the Lean formalization,
+  please also cite this repository and the commit you used.
+type: software
+title: "A Proof of the Big Line or Big Clique Conjecture (Lean 4 formalization)"
+authors:
+  - family-names: Kominers
+    given-names: Scott Duke
+repository-code: "https://github.com/scduko/Big-Line-or-Big-Clique"
+license: Apache-2.0
+preferred-citation:
+  type: generic
+  title: "A Proof of the Big Line or Big Clique Conjecture"
+  authors:
+    - family-names: Kominers
+      given-names: Scott Duke
+  year: 2026
+  month: 12
+  date-published: "2026-12-13"
+  notes: "Hexagon preprint 2612.01532v1"
+  url: "https://hexagonmath.org/2612.01532v1"

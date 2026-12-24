@@ -1,7 +1,16 @@
-import BLBC.AtomlessBlock.Ranks
-import BLBC.AtomlessBlock.Measure
-import BLBC.DyadicDistances
-import BLBC.MarginalDichotomy
+/-
+Copyright (c) 2026 Scott Duke Kominers. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Scott Duke Kominers
+-/
+module
+
+public import BLBC.AtomlessBlock.Ranks
+public import BLBC.AtomlessBlock.Measure
+public import BLBC.DyadicDistances
+public import BLBC.MarginalDichotomy
+
+@[expose] public section
 
 /-!
 # Lemma 9 (atomless block): the sequence-level argument

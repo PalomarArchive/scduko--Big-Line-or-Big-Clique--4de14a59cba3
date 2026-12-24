@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Scott Duke Kominers. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 name: Lean CI
 
 on:
@@ -16,7 +19,7 @@ jobs:
       # Installs elan and the toolchain in `lean-toolchain`, fetches the Mathlib cache,
       # and runs `lake build`.
       - uses: leanprover/lean-action@v1
-      # Axiom audit of every declaration, specification guards, kernel replay of every
-      # module, and the independent checker. See the header of the script.
+      # Audit and replay the BLBC library, run guards and check the exported audit
+      # theorems with NanoDa. Comparator runs separately from this workflow.
       - name: Verify
         run: bash scripts/verify.sh

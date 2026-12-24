@@ -1,4 +1,13 @@
-import BLBC.DyadicDistances.Separated
+/-
+Copyright (c) 2026 Scott Duke Kominers. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Scott Duke Kominers
+-/
+module
+
+public import BLBC.DyadicDistances.Separated
+
+@[expose] public section
 
 /-!
 # Lemma 4 (dyadic distances): magnitudes (2.4) and the forward inequality (2.5)

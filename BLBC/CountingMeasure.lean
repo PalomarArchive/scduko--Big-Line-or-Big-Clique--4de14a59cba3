@@ -1,5 +1,14 @@
-import BLBC.Measures
-import BLBC.Projective
+/-
+Copyright (c) 2026 Scott Duke Kominers. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Scott Duke Kominers
+-/
+module
+
+public import BLBC.Measures
+public import BLBC.Projective
+
+@[expose] public section
 
 /-!
 # Locally finite counting measures and the doubling inequality
@@ -465,7 +474,7 @@ theorem exists_radius (hinf : ξ.IsInfinite) (A : Pt ≃ₗ[ℝ] Pt) (c : Pt) {T
       _ ≤ f N := ξ.sum_le_mass F (fun p hp => ?_) (ξ.locFin _ (isBounded_ellipse _ _ _))
     rw [mem_ellipse_iff, zpow_natCast]
     have h1 : qf (A.symm (p - c)) ≤ ∑ p ∈ F, qf (A.symm (p - c)) :=
-      Finset.single_le_sum (fun p _ => qf_nonneg _) hp
+      Finset.single_le_sum (fun p _ => qf_nonneg (A.symm (p - c))) hp
     have h3 : (1 : ℝ) ≤ 2 ^ N := one_le_pow₀ (by norm_num)
     nlinarith
   obtain ⟨k, hk, hkmin⟩ := Int.exists_least_of_bdd (P := fun k => T ≤ f k)

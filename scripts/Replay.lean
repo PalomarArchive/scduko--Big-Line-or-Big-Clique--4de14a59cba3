@@ -1,3 +1,15 @@
+/-
+Copyright (c) 2023 Kim Morrison. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Kim Morrison, Sebastian Ullrich
+
+Modifications copyright (c) 2026 Scott Duke Kominers. All rights reserved.
+-/
+-- See third_party/LeanChecker/LICENSE for the upstream license.
+-- Adapted from Lean v4.36.0, src/LeanChecker.lean. This version replays one module
+-- per process against the same imports as the compiler. It counts all local entries.
+module
+
 import Lean.CoreM
 import Lean.Replay
 
@@ -8,10 +20,11 @@ Usage: `lake env lean --run scripts/Replay.lean BLBC.Basic` (one module per proc
 `scripts/verify.sh`).
 
 For the given module, load the environment of its imports and feed its declarations to kernel
-replay. The input count includes unsafe or partial compiler helpers, which Lean skips. This is
-`replayFromImports` from the toolchain's `leanchecker` (`src/lean/LeanChecker.lean`), restricted
-to exactly one module: `leanchecker M` also checks every module whose name starts with `M`,
-concurrently in one process, which crashes here.
+replay. The input count includes unsafe or partial compiler helpers, which Lean skips. We adapt
+`replayFromImports` from the toolchain's `leanchecker` (`src/lean/LeanChecker.lean`).
+We load dependencies with normal module visibility and replay every part of the target,
+including its private declarations. We run one process per module. On this toolchain,
+`leanchecker M` can crash when it checks several modules with prefix `M` concurrently.
 -/
 
 open Lean
@@ -32,8 +45,10 @@ unsafe def replayModule (module : Name) : IO Unit := do
   let parts ← readModuleDataParts fnames
   if h : parts.size = 0 then throw <| IO.userError "failed to read module data" else
   let (mod, _) := parts[0]
-  let (_, s) ← importModulesCore mod.imports |>.run
-  let env ← finalizeImport s mod.imports {} 0 false false (isModule := true)
+  -- Dependencies expose exactly the interface available when this module was compiled.
+  let (_, s) ← importModulesCore mod.imports (globalLevel := .exported) |>.run
+  let env ← finalizeImport s mod.imports {} 0 false false (level := .exported)
+  -- The last part includes all declarations of the target, even private proof bodies.
   let mut newConstants := {}
   for name in parts[parts.size-1].1.constNames, ci in parts[parts.size-1].1.constants do
     newConstants := newConstants.insert name ci
@@ -41,7 +56,7 @@ unsafe def replayModule (module : Name) : IO Unit := do
   IO.println s!"{module}: {newConstants.size} replay inputs"
   env.freeRegions
 
-unsafe def main (args : List String) : IO UInt32 := do
+public unsafe def main (args : List String) : IO UInt32 := do
   let [m] := args | throw <| IO.userError "usage: lean --run scripts/Replay.lean <module>"
   initSearchPath (← findSysroot)
   replayModule m.toName
